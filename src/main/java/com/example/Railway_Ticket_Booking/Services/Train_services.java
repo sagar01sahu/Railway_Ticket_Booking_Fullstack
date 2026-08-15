@@ -7,6 +7,7 @@ import com.example.Railway_Ticket_Booking.Entity.Train;
 import com.example.Railway_Ticket_Booking.Repos.Train_details;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
@@ -18,6 +19,7 @@ public class Train_services {
 
     @Autowired
     private Train_details train_details;
+    @CachePut(value = "Train",key = "#train")
     @CacheEvict(value = "trains", allEntries = true)
     public String createTrain(Train_request_Dto train) {
         Train t = new Train();
@@ -34,7 +36,7 @@ public class Train_services {
     }
 
     
-    @Cacheable(value = "trains", key = "#train.source + '-' + #train.destination")
+    @Cacheable(value = "Train", key = "#train.source + '-' + #train.destination")
     public List<Train_response_dto> getTrain(Train_finder_DTO train) {
         System.out.println("Fetching data from the slow SQL Database...");
         String source = train.getSource();

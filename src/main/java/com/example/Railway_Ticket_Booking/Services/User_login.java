@@ -16,6 +16,7 @@ public class User_login {
     private User_details user_details;
     @Autowired
     private BCryptPasswordEncoder bCryptPasswordEncoder;
+
     public UserResponseDto register_user(UserRequestDto userRequestDto){
         User__ user=new User__();
         user.setUsername(userRequestDto.getUsername());
